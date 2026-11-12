@@ -815,13 +815,18 @@ BLASTER / HYPERBLASTER
 
 void Blaster_Fire (edict_t *ent, vec3_t g_offset, int damage, qboolean hyper, int effect)
 {
-	vec3_t	forward, right;
+	vec3_t	forward, right, up;
 	vec3_t	start;
 	vec3_t	offset;
 
+	if (!ent) 
+	{
+		return;
+	}
+
 	if (is_quad)
 		damage *= 4;
-	AngleVectors (ent->client->v_angle, forward, right, NULL);
+	AngleVectors (ent->client->v_angle, forward, right, up);
 	VectorSet(offset, 24, 8, ent->viewheight-8);
 	VectorAdd (offset, g_offset, offset);
 	P_ProjectSource (ent->client, ent->s.origin, offset, forward, right, start);
@@ -829,7 +834,35 @@ void Blaster_Fire (edict_t *ent, vec3_t g_offset, int damage, qboolean hyper, in
 	VectorScale (forward, -2, ent->client->kick_origin);
 	ent->client->kick_angles[0] = -1;
 
-	fire_blaster (ent, start, forward, damage, 1000, effect, hyper);
+
+	fire_blaster(ent, start, forward, damage, 1250, effect, hyper);
+
+	start[0] += up[0] * 10;
+	start[1] += up[1] * 10;
+	start[2] += up[2] * 10;
+
+	fire_blaster (ent, start, forward, damage, 1250, effect, hyper);
+
+	start[0] -= up[0] * 20;
+	start[1] -= up[1] * 20;
+	start[2] -= up[2] * 20;
+
+	fire_blaster(ent, start, forward, damage, 1250, effect, hyper);
+
+	start[0] += right[0] * 10;
+	start[1] += right[1] * 10;
+	start[2] += right[2] * 10;
+	start[0] += up[0] * 10;
+	start[1] += up[1] * 10;
+	start[2] += up[2] * 10;
+
+	fire_blaster(ent, start, forward, damage, 1250, effect, hyper);
+
+	start[0] -= right[0] * 20;
+	start[1] -= right[1] * 20;
+	start[2] -= right[2] * 20;
+
+	fire_blaster(ent, start, forward, damage, 1250, effect, hyper);
 
 	// send muzzle flash
 	gi.WriteByte (svc_muzzleflash);
@@ -859,9 +892,9 @@ void Weapon_Blaster_Fire (edict_t *ent)
 void Weapon_Blaster (edict_t *ent)
 {
 	static int	pause_frames[]	= {19, 32, 0};
-	static int	fire_frames[]	= {5, 0};
+	static int	fire_frames[]	= {5, 6, 7, 8, 0};
 
-	Weapon_Generic (ent, 4, 8, 52, 55, pause_frames, fire_frames, Weapon_Blaster_Fire);
+	Weapon_Generic (ent, 4, 9, 52, 55, pause_frames, fire_frames, Weapon_Blaster_Fire);
 }
 
 
