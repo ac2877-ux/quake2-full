@@ -723,6 +723,13 @@ void VectorMA (vec3_t veca, float scale, vec3_t vecb, vec3_t vecc)
 	vecc[2] = veca[2] + scale*vecb[2];
 }
 
+void VectorSA(vec3_t veca, float scale, vec3_t vecb, vec3_t vecc)
+{
+	vecc[0] = veca[0] - scale * vecb[0];
+	vecc[1] = veca[1] - scale * vecb[1];
+	vecc[2] = veca[2] - scale * vecb[2];
+}
+
 
 vec_t _DotProduct (vec3_t v1, vec3_t v2)
 {
