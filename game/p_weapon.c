@@ -857,12 +857,44 @@ void Weapon_Blaster_Fire (edict_t *ent)
 	ent->client->ps.gunframe++;
 }
 
+void Melee_Blaster(edict_t* ent)
+{
+	int i;
+	vec3_t		start;
+	vec3_t		forward, right;
+	vec3_t		angles;
+	int			damage = 20;
+	int			kick = 2;
+	vec3_t		offset;
+
+	if (ent->client->ps.gunframe == 11)
+	{
+		ent->client->ps.gunframe++;
+		return;
+	}
+	ent->client->kick_angles[0] = -2;
+
+	if (is_quad)
+	{
+		damage *= 4;
+		kick *= 4;
+	}
+		//get start and end positions
+		VectorAdd(ent->client->v_angle, ent->client->kick_angles, angles);
+		AngleVectors(angles, forward, right, NULL);
+		VectorSet(offset, 0, 8, ent->viewheight - 8);
+		P_ProjectSource(ent->client, ent->s.origin, offset, forward, right, start);
+		fire_melee(ent, start, forward, 60, damage, kick, 1, MOD_UNKNOWN);
+
+		ent->client->ps.gunframe++;
+		PlayerNoise(ent, start, PNOISE_WEAPON);
+}
 void Weapon_Blaster (edict_t *ent)
 {
-	static int	pause_frames[]	= {19, 32, 0};
-	static int	fire_frames[]	= {5, 0};
+	static int	pause_frames[]	= {10, 21, 0};
+	static int	fire_frames[]	= {6, 0};
 
-	Weapon_Generic (ent, 4, 8, 52, 55, pause_frames, fire_frames, Weapon_Blaster_Fire);
+	Weapon_Generic (ent, 3, 9, 22, 24, pause_frames, fire_frames, Melee_Blaster);
 }
 
 
