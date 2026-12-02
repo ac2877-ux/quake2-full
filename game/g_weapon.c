@@ -915,17 +915,34 @@ void fire_bfg (edict_t *self, vec3_t start, vec3_t dir, int damage, int speed, f
 	gi.linkentity (bfg);
 }
 
-void fire_melee(edict_t* self, vec3_t start, vec3_t aim, int reach, int damage, int kick, int quiet, int mod)
+void fire_swing(edict_t* self, vec3_t start, vec3_t aim, int reach, int damage, int hspread, int vspread, int kick, int quiet, int count, int mod) // function to handle melee attacks that cover more than one target
+{
+	int		i;
+
+	for (i = 0; i < count; i++)
+	{
+		fire_melee(self, start, aim, reach, damage, hspread, vspread, kick, quiet, mod);
+	}
+}
+
+void fire_melee(edict_t* self, vec3_t start, vec3_t aim, int reach, int damage, int hspread, int vspread, int kick, int quiet, int mod) // function to handle melee attacks
 {
 	vec3_t		forward, right, up;
 	vec3_t		v;
 	vec3_t		point;
+	float		r;
+	float		u;
 	trace_t		tr;
 
 	vectoangles(aim, v);
 	AngleVectors(v, forward, right, up);
+
+	r = crandom() * hspread;
+	u = crandom() * vspread;
 	VectorNormalize(forward);
 	VectorMA(start, reach, forward, point);
+	VectorMA(point, r, right, point);
+	VectorMA(point, u, up, point);
 
 	tr = gi.trace(start, NULL, NULL, point, self, MASK_SHOT);
 

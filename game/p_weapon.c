@@ -863,7 +863,7 @@ void Melee_Blaster(edict_t* ent)
 	vec3_t		start;
 	vec3_t		forward, right;
 	vec3_t		angles;
-	int			damage = 20;
+	int			damage = 10;
 	int			kick = 2;
 	vec3_t		offset;
 
@@ -884,10 +884,43 @@ void Melee_Blaster(edict_t* ent)
 		AngleVectors(angles, forward, right, NULL);
 		VectorSet(offset, 0, 8, ent->viewheight - 8);
 		P_ProjectSource(ent->client, ent->s.origin, offset, forward, right, start);
-		fire_melee(ent, start, forward, 60, damage, kick, 1, MOD_UNKNOWN);
+		fire_melee(ent, start, forward, 60, damage, 0, 0, kick, 1, MOD_UNKNOWN);
 
 		ent->client->ps.gunframe++;
 		PlayerNoise(ent, start, PNOISE_WEAPON);
+}
+
+void Melee_Shotgun(edict_t* ent)
+{
+	int i;
+	vec3_t		start;
+	vec3_t		forward, right;
+	vec3_t		angles;
+	int			damage = 40;
+	int			kick = 10;
+	vec3_t		offset;
+
+	if (ent->client->ps.gunframe == 11)
+	{
+		ent->client->ps.gunframe++;
+		return;
+	}
+	ent->client->kick_angles[0] = -2;
+
+	if (is_quad)
+	{
+		damage *= 4;
+		kick *= 4;
+	}
+	//get start and end positions
+	VectorAdd(ent->client->v_angle, ent->client->kick_angles, angles);
+	AngleVectors(angles, forward, right, NULL);
+	VectorSet(offset, 0, 8, ent->viewheight - 8);
+	P_ProjectSource(ent->client, ent->s.origin, offset, forward, right, start);
+	fire_swing(ent, start, forward, 60, damage, 20, 0, kick, 1, 20, MOD_UNKNOWN);
+
+	ent->client->ps.gunframe++;
+	PlayerNoise(ent, start, PNOISE_WEAPON);
 }
 void Weapon_Blaster (edict_t *ent)
 {
@@ -896,7 +929,6 @@ void Weapon_Blaster (edict_t *ent)
 
 	Weapon_Generic (ent, 3, 9, 22, 24, pause_frames, fire_frames, Melee_Blaster);
 }
-
 
 void Weapon_HyperBlaster_Fire (edict_t *ent)
 {
@@ -1069,12 +1101,45 @@ void Machinegun_Fire (edict_t *ent)
 	}
 }
 
+void Melee_Machinegun(edict_t* ent)
+{
+	int i;
+	vec3_t		start;
+	vec3_t		forward, right;
+	vec3_t		angles;
+	int			damage = 15;
+	int			kick = 2;
+	vec3_t		offset;
+
+	if (ent->client->ps.gunframe == 11)
+	{
+		ent->client->ps.gunframe++;
+		return;
+	}
+	ent->client->kick_angles[0] = -2;
+
+	if (is_quad)
+	{
+		damage *= 4;
+		kick *= 4;
+	}
+	//get start and end positions
+	VectorAdd(ent->client->v_angle, ent->client->kick_angles, angles);
+	AngleVectors(angles, forward, right, NULL);
+	VectorSet(offset, 0, 8, ent->viewheight - 8);
+	P_ProjectSource(ent->client, ent->s.origin, offset, forward, right, start);
+	fire_swing(ent, start, forward, 60, damage, 10, 0, kick, 1, 5, MOD_UNKNOWN);
+
+	ent->client->ps.gunframe++;
+	PlayerNoise(ent, start, PNOISE_WEAPON);
+}
+
 void Weapon_Machinegun (edict_t *ent)
 {
-	static int	pause_frames[]	= {23, 45, 0};
-	static int	fire_frames[]	= {4, 5, 0};
+	static int	pause_frames[] = { 10, 21, 0 };
+	static int	fire_frames[] = { 6, 8, 0 };
 
-	Weapon_Generic (ent, 3, 5, 45, 49, pause_frames, fire_frames, Machinegun_Fire);
+	Weapon_Generic(ent, 3, 9, 22, 24, pause_frames, fire_frames, Melee_Machinegun);
 }
 
 void Chaingun_Fire (edict_t *ent)
@@ -1262,10 +1327,10 @@ void weapon_shotgun_fire (edict_t *ent)
 
 void Weapon_Shotgun (edict_t *ent)
 {
-	static int	pause_frames[]	= {22, 28, 34, 0};
-	static int	fire_frames[]	= {8, 9, 0};
+	static int	pause_frames[] = { 10, 21, 0 };
+	static int	fire_frames[] = { 6, 0 };
 
-	Weapon_Generic (ent, 7, 18, 36, 39, pause_frames, fire_frames, weapon_shotgun_fire);
+	Weapon_Generic(ent, 3, 9, 22, 24, pause_frames, fire_frames, Melee_Shotgun);
 }
 
 
