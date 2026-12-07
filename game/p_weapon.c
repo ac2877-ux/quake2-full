@@ -768,7 +768,7 @@ void Melee_GrenadeLauncher(edict_t* ent)
 	AngleVectors(angles, forward, right, NULL);
 	VectorSet(offset, 0, 8, ent->viewheight - 8);
 	P_ProjectSource(ent->client, ent->s.origin, offset, forward, right, start);
-	fire_swing(ent, start, forward, 60, damage, 20, 20, kick, 1, 20, MOD_UNKNOWN);
+	fire_swing(ent, start, forward, MELEE_DISTANCE, damage, 20, 20, kick, 1, 20, MOD_UNKNOWN);
 
 	ent->client->ps.gunframe++;
 	PlayerNoise(ent, start, PNOISE_WEAPON);
@@ -857,7 +857,7 @@ void Melee_RocketLauncher(edict_t* ent)
 	AngleVectors(angles, forward, right, NULL);
 	VectorSet(offset, 0, 8, ent->viewheight - 8);
 	P_ProjectSource(ent->client, ent->s.origin, offset, forward, right, start);
-	fire_swing(ent, start, forward, 60, damage, 20, 20, kick, 1, 20, MOD_UNKNOWN);
+	fire_swing(ent, start, forward, MELEE_DISTANCE, damage, 20, 20, kick, 1, 20, MOD_UNKNOWN);
 
 	ent->client->ps.gunframe++;
 	PlayerNoise(ent, start, PNOISE_WEAPON);
@@ -950,7 +950,7 @@ void Melee_Blaster(edict_t* ent)
 		AngleVectors(angles, forward, right, NULL);
 		VectorSet(offset, 0, 8, ent->viewheight - 8);
 		P_ProjectSource(ent->client, ent->s.origin, offset, forward, right, start);
-		fire_melee(ent, start, forward, 60, damage, 0, 0, kick, 1, MOD_UNKNOWN);
+		fire_melee(ent, start, forward, MELEE_DISTANCE, damage, 0, 0, kick, 1, MOD_UNKNOWN);
 
 		ent->client->ps.gunframe++;
 		PlayerNoise(ent, start, PNOISE_WEAPON);
@@ -1060,7 +1060,7 @@ void Melee_HyperBlaster(edict_t* ent)
 	AngleVectors(angles, forward, right, NULL);
 	VectorSet(offset, 0, 8, ent->viewheight - 8);
 	P_ProjectSource(ent->client, ent->s.origin, offset, forward, right, start);
-	fire_melee(ent, start, forward, 60, damage, 0, 0, kick, 1, MOD_UNKNOWN);
+	fire_melee(ent, start, forward, MELEE_DISTANCE, damage, 0, 0, kick, 1, MOD_UNKNOWN);
 
 	ent->client->ps.gunframe++;
 	PlayerNoise(ent, start, PNOISE_WEAPON);
@@ -1194,7 +1194,7 @@ void Melee_Machinegun(edict_t* ent)
 	AngleVectors(angles, forward, right, NULL);
 	VectorSet(offset, 0, 8, ent->viewheight - 8);
 	P_ProjectSource(ent->client, ent->s.origin, offset, forward, right, start);
-	fire_swing(ent, start, forward, 60, damage, 10, 0, kick, 1, 5, MOD_UNKNOWN);
+	fire_swing(ent, start, forward, MELEE_DISTANCE, damage, 10, 0, kick, 1, 5, MOD_UNKNOWN);
 
 	ent->client->ps.gunframe++;
 	PlayerNoise(ent, start, PNOISE_WEAPON);
@@ -1354,7 +1354,7 @@ void Melee_Chaingun(edict_t* ent)
 	AngleVectors(angles, forward, right, NULL);
 	VectorSet(offset, 0, 8, ent->viewheight - 8);
 	P_ProjectSource(ent->client, ent->s.origin, offset, forward, right, start);
-	fire_swing(ent, start, forward, 60, damage, 15, 0, kick, 1, 15, MOD_UNKNOWN);
+	fire_swing(ent, start, forward, MELEE_DISTANCE, damage, 15, 0, kick, 1, 15, MOD_UNKNOWN);
 
 	ent->client->ps.gunframe++;
 	PlayerNoise(ent, start, PNOISE_WEAPON);
@@ -1449,7 +1449,7 @@ void Melee_Shotgun(edict_t* ent)
 	AngleVectors(angles, forward, right, NULL);
 	VectorSet(offset, 0, 8, ent->viewheight - 8);
 	P_ProjectSource(ent->client, ent->s.origin, offset, forward, right, start);
-	fire_swing(ent, start, forward, 60, damage, 10, 0, kick, 1, 10, MOD_UNKNOWN);
+	fire_swing(ent, start, forward, MELEE_DISTANCE, damage, 10, 0, kick, 1, 10, MOD_UNKNOWN);
 
 	ent->client->ps.gunframe++;
 	PlayerNoise(ent, start, PNOISE_WEAPON);
@@ -1536,7 +1536,7 @@ void Melee_SuperShotgun(edict_t* ent)
 	AngleVectors(angles, forward, right, NULL);
 	VectorSet(offset, 0, 8, ent->viewheight - 8);
 	P_ProjectSource(ent->client, ent->s.origin, offset, forward, right, start);
-	fire_swing(ent, start, forward, 60, damage, 30, 0, kick, 1, 30, MOD_UNKNOWN);
+	fire_swing(ent, start, forward, MELEE_DISTANCE, damage, 30, 0, kick, 1, 30, MOD_UNKNOWN);
 
 	ent->client->ps.gunframe++;
 	PlayerNoise(ent, start, PNOISE_WEAPON);
@@ -1615,7 +1615,7 @@ void Melee_Railgun(edict_t* ent)
 	vec3_t		angles;
 	int			damage = 10;
 	int			kick = 2;
-	int			reach = 100;
+	int			reach = 140;
 	vec3_t		offset;
 
 	if (ent->client->ps.gunframe == 11)
@@ -1748,7 +1748,7 @@ void Melee_BFG(edict_t* ent)
 	AngleVectors(angles, forward, right, NULL);
 	VectorSet(offset, 0, 8, ent->viewheight - 8);
 	P_ProjectSource(ent->client, ent->s.origin, offset, forward, right, start);
-	fire_swing(ent, start, forward, 60, damage, 10, 10, kick, 1, 5, MOD_UNKNOWN);
+	fire_swing(ent, start, forward, MELEE_DISTANCE, damage, 10, 10, kick, 1, 5, MOD_UNKNOWN);
 
 	ent->client->ps.gunframe++;
 	PlayerNoise(ent, start, PNOISE_WEAPON);
