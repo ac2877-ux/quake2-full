@@ -1120,6 +1120,9 @@ struct edict_s
 	//SBOF: Chasecam variables
 	int			chasedist1;
 	int			chasedist2;
+
+	// Speed Boost
+	int speed_Boost;
 };
 
 extern void CheckChasecam_Viewent(edict_t *ent);

@@ -1308,6 +1308,7 @@ void ClientBegin (edict_t *ent)
 
 	ent->client = game.clients + (ent - g_edicts - 1);
 
+	gi.centerprintf(ent, "Welcome to X Slasher\n");
 	if (deathmatch->value)
 	{
 		ClientBeginDeathmatch (ent);
