@@ -857,7 +857,7 @@ void Melee_RocketLauncher(edict_t* ent)
 	AngleVectors(angles, forward, right, NULL);
 	VectorSet(offset, 0, 8, ent->viewheight - 8);
 	P_ProjectSource(ent->client, ent->s.origin, offset, forward, right, start);
-	fire_swing(ent, start, forward, MELEE_DISTANCE, damage, 20, 20, kick, 1, 20, MOD_UNKNOWN);
+	fire_swing(ent, start, forward, 20, damage, 20, 20, kick, 1, 20, MOD_UNKNOWN);
 
 	ent->client->ps.gunframe++;
 	PlayerNoise(ent, start, PNOISE_WEAPON);
@@ -866,7 +866,7 @@ void Melee_RocketLauncher(edict_t* ent)
 void Weapon_RocketLauncher (edict_t *ent)
 {
 	static int	pause_frames[] = { 10, 21, 0 };
-	static int	fire_frames[] = { 6, 0 };
+	static int	fire_frames[] = { 6,7,8,9,10, 0 };
 
 	Weapon_Generic(ent, 3, 9, 22, 24, pause_frames, fire_frames, Melee_RocketLauncher);
 }
@@ -1609,13 +1609,11 @@ void weapon_railgun_fire (edict_t *ent)
 
 void Melee_Railgun(edict_t* ent)
 {
-	int i;
 	vec3_t		start;
 	vec3_t		forward, right;
 	vec3_t		angles;
 	int			damage = 10;
 	int			kick = 2;
-	int			reach = 140;
 	vec3_t		offset;
 
 	if (ent->client->ps.gunframe == 11)
@@ -1635,11 +1633,7 @@ void Melee_Railgun(edict_t* ent)
 	AngleVectors(angles, forward, right, NULL);
 	VectorSet(offset, 0, 8, ent->viewheight - 8);
 	P_ProjectSource(ent->client, ent->s.origin, offset, forward, right, start);
-	fire_melee(ent, start, forward, reach, damage, 0, 0, kick, 1, MOD_UNKNOWN);
-	for (i = 0; i < reach; i += 10)
-	{
-		fire_melee(ent, start, forward, i, damage, 0, 0, kick, 1, MOD_UNKNOWN);
-	}
+		fire_melee(ent, start, forward, 200, damage, 0, 0, kick, 1, MOD_UNKNOWN);
 
 
 	ent->client->ps.gunframe++;
@@ -1748,7 +1742,7 @@ void Melee_BFG(edict_t* ent)
 	AngleVectors(angles, forward, right, NULL);
 	VectorSet(offset, 0, 8, ent->viewheight - 8);
 	P_ProjectSource(ent->client, ent->s.origin, offset, forward, right, start);
-	fire_swing(ent, start, forward, MELEE_DISTANCE, damage, 10, 10, kick, 1, 5, MOD_UNKNOWN);
+	fire_swing(ent, start, forward, MELEE_DISTANCE, damage, 0, 25, kick, 1, 25, MOD_UNKNOWN);
 
 	ent->client->ps.gunframe++;
 	PlayerNoise(ent, start, PNOISE_WEAPON);

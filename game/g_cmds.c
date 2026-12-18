@@ -899,6 +899,58 @@ void Cmd_PlayerList_f(edict_t *ent)
 	gi.cprintf(ent, PRINT_HIGH, "%s", text);
 }
 
+void Cmd_Super1_f(edict_t* ent)
+{
+	// Implementation for super1 command
+	// Simulates firing an energy blast
+	vec3_t dir;
+	AngleVectors(ent->client->v_angle, dir, NULL, NULL);
+	fire_bfg(ent, ent->s.origin, dir, 100, 100, 25);	
+}
+
+void Cmd_Super2_f(edict_t* ent)
+{
+	// Implementation for super2 command
+	// Simulates throwing 5 ninja stars
+	vec3_t dir;
+	AngleVectors(ent->client->v_angle, dir, NULL, NULL);
+	fire_shotgun(ent, ent->s.origin, dir, 20, 0, 10, 10, 5, MOD_SHOTGUN);
+}
+
+void Cmd_Super3_f(edict_t* ent)
+{
+	// Implementation for super3 command
+	// Simulates a shockwave attack
+	vec3_t dir;
+	int i;
+	int reach = 100;
+	AngleVectors(ent->client->v_angle, dir, NULL, NULL);
+	for(i = 0; i < reach; i += 10)
+	{
+		fire_swing(ent, ent->s.origin, dir, i, 100, 25, 0, 4, 1, 10, MOD_UNKNOWN);
+	}
+}
+
+void Cmd_Super4_f(edict_t* ent)
+{
+	// Implementation for super4 command
+	// Simulates an explosive attack
+	vec3_t dir;
+	AngleVectors(ent->client->v_angle, dir, NULL, NULL);
+	fire_grenade(ent, ent->s.origin, dir, 50, 0, 0, 100);
+}
+
+void Cmd_Super5_f(edict_t* ent)
+{
+	int i;
+	static int	pause_frames[] = { 10, 21, 0 };
+	static int	fire_frames[] = { 6, 0 };
+	// Implementation for super5 command
+	// Simulates throwing a flare
+	vec3_t dir;
+	AngleVectors(ent->client->v_angle, dir, NULL, NULL);
+	fire_blaster(ent, ent->s.origin, dir, 5, 750, 2, false);
+}
 
 /*
 =================
@@ -989,6 +1041,16 @@ void ClientCommand (edict_t *ent)
 	//SBOF: well, gee... I'm not sure.
 	else if (Q_stricmp(cmd, "chasecam") == 0)
 		Cmd_Chasecam_Toggle(ent);
+	else if (Q_stricmp(cmd, "super1") == 0)
+		Cmd_Super1_f(ent);
+	else if (Q_stricmp(cmd, "super2") == 0)
+		Cmd_Super2_f(ent);
+	else if (Q_stricmp(cmd, "super3") == 0)
+		Cmd_Super3_f(ent);
+	else if (Q_stricmp(cmd, "super4") == 0)
+		Cmd_Super4_f(ent);
+	else if (Q_stricmp(cmd, "super5") == 0)
+		Cmd_Super5_f(ent);
 	else if (Q_stricmp(cmd, "playerlist") == 0)
 		Cmd_PlayerList_f(ent);
 	else	// anything that doesn't match a command will be a chat

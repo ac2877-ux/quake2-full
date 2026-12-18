@@ -321,7 +321,14 @@ void HelpComputer (edict_t *ent)
 		"xv 0 yv 54 cstring2 \"%s\" "		// help 1
 		"xv 0 yv 110 cstring2 \"%s\" "		// help 2
 		"xv 50 yv 164 string2 \" kills     goals    secrets\" "
-		"xv 50 yv 172 string2 \"%3i/%3i     %i/%i       %i/%i\" ", 
+		"xv 50 yv 172 string2 \"%3i/%3i     %i/%i       %i/%i\" "
+		"xv 0 yv 200 string2 \" Player controls\" "
+		"xv 0 yv 210 string2 \" chasecam = e\" "
+		"xv 0 yv 220 string2 \" energy blast = h\" "
+		"xv 0 yv 230 string2 \" ninja stars = j\" "
+		"xv 0 yv 240 string2 \" shockwave = k\" "
+		"xv 0 yv 250 string2 \" explode = l\" "
+		"xv 0 yv 260 string2 \" quick flare = u\" ",
 		sk,
 		level.level_name,
 		game.helpmessage1,
