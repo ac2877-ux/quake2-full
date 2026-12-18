@@ -905,7 +905,8 @@ void Cmd_Super1_f(edict_t* ent)
 	// Simulates firing an energy blast
 	vec3_t dir;
 	AngleVectors(ent->client->v_angle, dir, NULL, NULL);
-	fire_bfg(ent, ent->s.origin, dir, 100, 100, 25);	
+	fire_bfg(ent, ent->s.origin, dir, 100, 100, 25);
+	gi.centerprintf(ent, "Everything!!!\n");
 }
 
 void Cmd_Super2_f(edict_t* ent)
@@ -915,6 +916,7 @@ void Cmd_Super2_f(edict_t* ent)
 	vec3_t dir;
 	AngleVectors(ent->client->v_angle, dir, NULL, NULL);
 	fire_shotgun(ent, ent->s.origin, dir, 20, 0, 10, 10, 5, MOD_SHOTGUN);
+	gi.centerprintf(ent, "Have some of this!\n");
 }
 
 void Cmd_Super3_f(edict_t* ent)
@@ -929,6 +931,7 @@ void Cmd_Super3_f(edict_t* ent)
 	{
 		fire_swing(ent, ent->s.origin, dir, i, 100, 25, 0, 4, 1, 10, MOD_UNKNOWN);
 	}
+	gi.centerprintf(ent, "Shockwave!\n");
 }
 
 void Cmd_Super4_f(edict_t* ent)
@@ -938,6 +941,7 @@ void Cmd_Super4_f(edict_t* ent)
 	vec3_t dir;
 	AngleVectors(ent->client->v_angle, dir, NULL, NULL);
 	fire_grenade(ent, ent->s.origin, dir, 50, 0, 0, 100);
+	gi.centerprintf(ent, "Combustion!\n");
 }
 
 void Cmd_Super5_f(edict_t* ent)
@@ -950,6 +954,7 @@ void Cmd_Super5_f(edict_t* ent)
 	vec3_t dir;
 	AngleVectors(ent->client->v_angle, dir, NULL, NULL);
 	fire_blaster(ent, ent->s.origin, dir, 5, 750, 2, false);
+	gi.centerprintf(ent, "Quick Flare!\n");
 }
 
 /*
