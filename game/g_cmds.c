@@ -957,6 +957,55 @@ void Cmd_Super5_f(edict_t* ent)
 	gi.centerprintf(ent, "Quick Flare!\n");
 }
 
+void Cmd_RollFront_f(edict_t* ent)
+{
+	// Implementation for dash command
+	// Simulates a quick dash forward
+	vec3_t forward;
+	AngleVectors(ent->client->v_angle, forward, NULL, NULL);
+	VectorScale(forward, 1000, forward);
+	VectorAdd(ent->velocity, forward, ent->velocity);
+}	
+
+void Cmd_RollBack_f(edict_t* ent)
+{
+	// Implementation for dash command
+	// Simulates a quick dash backward
+	vec3_t forward;
+	AngleVectors(ent->client->v_angle, forward, NULL, NULL);
+	VectorScale(forward, -1000, forward);
+	VectorAdd(ent->velocity, forward, ent->velocity);
+}	
+
+void Cmd_RollLeft_f(edict_t* ent)
+{
+	// Implementation for dash command
+	// Simulates a quick dash left
+	vec3_t right;
+	AngleVectors(ent->client->v_angle, NULL, right, NULL);
+	VectorScale(right, -1000, right);
+	VectorAdd(ent->velocity, right, ent->velocity);
+}
+
+void Cmd_RollRight_f(edict_t* ent)
+{
+	// Implementation for dash command
+	// Simulates a quick dash backward
+	vec3_t right;
+	AngleVectors(ent->client->v_angle, NULL, right, NULL);
+	VectorScale(right, 1000, right);
+	VectorAdd(ent->velocity, right, ent->velocity);
+}
+
+void Cmd_SuperJump_f(edict_t* ent)
+{
+	// Implementation for super jump command
+	// Simulates a high jump
+	vec3_t up;
+	VectorSet(up, 0, 0, 500);
+	VectorAdd(ent->velocity, up, ent->velocity);
+}	
+
 /*
 =================
 ClientCommand
@@ -1056,8 +1105,18 @@ void ClientCommand (edict_t *ent)
 		Cmd_Super4_f(ent);
 	else if (Q_stricmp(cmd, "super5") == 0)
 		Cmd_Super5_f(ent);
+	else if (Q_stricmp(cmd, "rollfront") == 0)
+		Cmd_RollFront_f(ent);
+	else if (Q_stricmp(cmd, "rollback") == 0)
+		Cmd_RollBack_f(ent);
+	else if (Q_stricmp(cmd, "rollleft") == 0)
+		Cmd_RollLeft_f(ent);
+	else if (Q_stricmp(cmd, "rollright") == 0)
+		Cmd_RollRight_f(ent);
 	else if (Q_stricmp(cmd, "playerlist") == 0)
 		Cmd_PlayerList_f(ent);
+	else if (Q_stricmp(cmd, "superjump") == 0)
+		Cmd_SuperJump_f(ent);
 	else	// anything that doesn't match a command will be a chat
 		Cmd_Say_f (ent, false, true);
 }

@@ -328,7 +328,12 @@ void HelpComputer (edict_t *ent)
 		"xv 0 yv 230 string2 \" ninja stars = j\" "
 		"xv 0 yv 240 string2 \" shockwave = k\" "
 		"xv 0 yv 250 string2 \" explode = l\" "
-		"xv 0 yv 260 string2 \" quick flare = u\" ",
+		"xv 0 yv 260 string2 \" quick flare = u\" "
+		"xv 0 yv 270 string2 \" rollfront = uparrow\" "
+		"xv 0 yv 280 string2 \" rollback = downarrow\" "
+		"xv 0 yv 290 string2 \" superjump = shift\" "
+		"xv 0 yv 300 string2 \" rollleft = leftarrow\" "
+		"xv 0 yv 310 string2 \" rollright = rightarrow\" ",
 		sk,
 		level.level_name,
 		game.helpmessage1,
@@ -394,19 +399,12 @@ void G_SetStats (edict_t *ent)
 	ent->client->ps.stats[STAT_HEALTH] = ent->health;
 
 	//
-	// ammo
+	// super meter
 	//
-	if (!ent->client->ammo_index /* || !ent->client->pers.inventory[ent->client->ammo_index] */)
-	{
-		ent->client->ps.stats[STAT_AMMO_ICON] = 0;
-		ent->client->ps.stats[STAT_AMMO] = 0;
-	}
-	else
-	{
-		item = &itemlist[ent->client->ammo_index];
-		ent->client->ps.stats[STAT_AMMO_ICON] = gi.imageindex (item->icon);
-		ent->client->ps.stats[STAT_AMMO] = ent->client->pers.inventory[ent->client->ammo_index];
-	}
+	ent->client->super_amount = 50;
+	item = &itemlist[ent->client->super_amount];
+	ent->client->ps.stats[STAT_AMMO_ICON] = gi.imageindex (item->icon = "p_adrenaline");
+	ent->client->ps.stats[STAT_AMMO] = ent->client->pers.inventory[ent->client->super_amount];
 	
 	//
 	// armor
